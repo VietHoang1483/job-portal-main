@@ -1,0 +1,27 @@
+﻿@{
+    ViewBag.Title = "ChatGPT Web";
+}
+
+<h2>Chat với ChatGPT</h2>
+
+<input type="text" id="message" placeholder="Nhập câu hỏi" />
+<button onclick="send()">Gửi</button>
+<p id="reply"></p>
+
+<script>
+    function send() {
+        var msg = document.getElementById("message").value;
+
+        fetch('/Chat/Send', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message: msg })
+        })
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("reply").innerText = data.reply;
+        });
+    }
+</script>
